@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LEAOCREATION – Edição de Vídeo Profissional</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a080f;
+      --bg2: #100d18;
+      --purple: #8b2be2;
+      --purple-light: #b45ef5;
+      --purple-glow: rgba(139,43,226,0.35);
+      --accent: #d946ef;
+      --white: #f0eaf8;
+      --muted: #7c6e9a;
+      --card: #130f1e;
+      --border: rgba(139,43,226,0.25);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.6;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem 1.5rem 4rem;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(139,43,226,0.45) 0%, transparent 70%);
+      pointer-events: none;
+      animation: pulse 5s ease-in-out infinite alternate;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 180px;
+      background: linear-gradient(to bottom, transparent, var(--bg));
+      pointer-events: none;
+    }
+
+    @keyframes pulse {
+      from { transform: translateX(-50%) scale(1); opacity: 0.8; }
+      to   { transform: translateX(-50%) scale(1.15); opacity: 1; }
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(139,43,226,0.18);
+      border: 1px solid var(--border);
+      color: var(--purple-light);
+      font-family: 'Syne', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 0.4rem 1.1rem;
+      border-radius: 100px;
+      margin-bottom: 1.5rem;
+      position: relative;
+      z-index: 1;
+      animation: fadeDown 0.7s ease both;
+    }
+
+    .logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3.5rem, 12vw, 7.5rem);
+      line-height: 0.9;
+      letter-spacing: 0.04em;
+      background: linear-gradient(135deg, #fff 30%, var(--purple-light) 70%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      position: relative;
+      z-index: 1;
+      animation: fadeDown 0.8s 0.1s ease both;
+    }
+
+    .hero-sub {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.1rem, 3.5vw, 1.65rem);
+      font-weight: 700;
+      color: var(--white);
+      margin-top: 1rem;
+      max-width: 640px;
+      position: relative;
+      z-index: 1;
+      animation: fadeDown 0.8s 0.2s ease both;
+      line-height: 1.3;
+    }
+
+    .hero-sub span { color: var(--purple-light); }
+
+    .hero-desc {
+      font-size: 1rem;
+      color: var(--muted);
+      margin-top: 1rem;
+      max-width: 520px;
+      line-height: 1.7;
+      position: relative;
+      z-index: 1;
+      animation: fadeDown 0.8s 0.3s ease both;
+    }
+
+    .hero-cta {
+      margin-top: 2.5rem;
+      position: relative;
+      z-index: 1;
+      animation: fadeDown 0.8s 0.4s ease both;
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── BUTTONS ── */
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: linear-gradient(135deg, var(--purple), var(--accent));
+      color: #fff;
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 1rem 2.2rem;
+      border-radius: 100px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 0 30px rgba(139,43,226,0.5), 0 0 60px rgba(217,70,239,0.2);
+      transition: transform 0.2s, box-shadow 0.2s;
+      letter-spacing: 0.02em;
+    }
+
+    .btn-whatsapp:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 0 45px rgba(139,43,226,0.7), 0 0 80px rgba(217,70,239,0.3);
+    }
+
+    .btn-whatsapp svg { width: 22px; height: 22px; flex-shrink: 0; }
+
+    .urgency {
+      margin-top: 0.9rem;
+      font-size: 0.82rem;
+      color: var(--accent);
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      animation: blink 2s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.55; }
+    }
+
+    /* ── SECTION WRAPPER ── */
+    section { position: relative; z-index: 1; padding: 5rem 1.5rem; }
+    .container { max-width: 1060px; margin: 0 auto; }
+
+    .section-label {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--purple-light);
+      margin-bottom: 0.6rem;
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.4rem, 7vw, 4rem);
+      letter-spacing: 0.04em;
+      line-height: 1;
+      color: var(--white);
+    }
+
+    .section-title span { color: var(--purple-light); }
+
+    /* ── BENEFITS ── */
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.4rem;
+      margin-top: 3rem;
+    }
+
+    .benefit-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 2rem 1.6rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+
+    .benefit-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--purple), var(--accent));
+      border-radius: 18px 18px 0 0;
+    }
+
+    .benefit-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--purple);
+    }
+
+    .benefit-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .benefit-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .benefit-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ── PRICING ── */
+    .pricing-section { background: var(--bg2); }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .plan-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .plan-card.featured {
+      border-color: var(--purple);
+      box-shadow: 0 0 40px var(--purple-glow), inset 0 0 60px rgba(139,43,226,0.06);
+    }
+
+    .plan-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 0 50px var(--purple-glow);
+      border-color: var(--purple-light);
+    }
+
+    .plan-badge {
+      position: absolute;
+      top: 1.2rem; right: 1.2rem;
+      background: linear-gradient(135deg, var(--purple), var(--accent));
+      color: #fff;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.7rem;
+      border-radius: 100px;
+    }
+
+    .plan-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 0.08em;
+      color: var(--purple-light);
+      margin-bottom: 0.5rem;
+    }
+
+    .plan-price {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 4rem;
+      line-height: 1;
+      background: linear-gradient(135deg, #fff 40%, var(--purple-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .plan-price sup {
+      font-size: 1.6rem;
+      vertical-align: super;
+    }
+
+    .plan-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .plan-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 1.5rem 0;
+    }
+
+    .plan-features {
+      list-style: none;
+      text-align: left;
+      margin-bottom: 2rem;
+    }
+
+    .plan-features li {
+      font-size: 0.9rem;
+      color: var(--white);
+      padding: 0.45rem 0;
+      display: flex;
+      gap: 0.6rem;
+      align-items: flex-start;
+      line-height: 1.4;
+    }
+
+    .plan-features li::before {
+      content: '✦';
+      color: var(--purple-light);
+      font-size: 0.7rem;
+      margin-top: 0.2rem;
+      flex-shrink: 0;
+    }
+
+    .btn-plan {
+      display: block;
+      width: 100%;
+      background: linear-gradient(135deg, var(--purple), var(--accent));
+      color: #fff;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 0.9rem;
+      border-radius: 100px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.2s;
+      letter-spacing: 0.04em;
+    }
+
+    .btn-plan:hover { opacity: 0.88; transform: scale(1.02); }
+
+    .btn-plan-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--white);
+    }
+
+    .btn-plan-outline:hover {
+      background: rgba(139,43,226,0.12);
+      border-color: var(--purple-light);
+    }
+
+    /* ── REVIEWS ── */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.4rem;
+      margin-top: 3rem;
+    }
+
+    .review-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.8rem 1.6rem;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+
+    .review-card:hover { transform: translateY(-4px); border-color: var(--purple); }
+
+    .review-stars { color: #f59e0b; font-size: 0.9rem; margin-bottom: 0.9rem; }
+
+    .review-text {
+      font-size: 0.92rem;
+      color: var(--white);
+      line-height: 1.7;
+      margin-bottom: 1.2rem;
+    }
+
+    .reviewer {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .reviewer-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--purple), var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .reviewer-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .reviewer-role {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* ── CTA FINAL ── */
+    .cta-section {
+      text-align: center;
+      padding: 6rem 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px;
+      height: 400px;
+      background: radial-gradient(ellipse, rgba(139,43,226,0.3) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .cta-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.8rem, 9vw, 5.5rem);
+      letter-spacing: 0.04em;
+      line-height: 1;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-title span { color: var(--purple-light); }
+
+    .cta-desc {
+      font-size: 1rem;
+      color: var(--muted);
+      margin-top: 1rem;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.7;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-btn-wrap {
+      margin-top: 2.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 2rem 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: 0.08em;
+      background: linear-gradient(135deg, var(--purple-light), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .footer-insta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+      text-decoration: none;
+      margin-top: 0.5rem;
+      transition: color 0.2s;
+    }
+
+    .footer-insta:hover { color: var(--purple-light); }
+
+    .footer-copy {
+      margin-top: 1rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* ── DIVIDER LINE ── */
+    .glow-line {
+      width: 80px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--purple), var(--accent));
+      border-radius: 100px;
+      margin: 1.2rem 0 0;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      .pricing-grid { grid-template-columns: 1fr; }
+      .plan-card.featured { order: -1; }
+      .benefits-grid { grid-template-columns: 1fr 1fr; }
+      .reviews-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 400px) {
+      .benefits-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════ HERO ═══════════════════ -->
+  <section class="hero">
+    <span class="badge">⚡ Edição Profissional • Resultados Reais</span>
+    <h1 class="logo">LEAOCREATION</h1>
+    <p class="hero-sub">Seus vídeos merecem uma <span>edição que vende,</span> que impressiona e que retém.</p>
+    <p class="hero-desc">Transformo suas gravações brutas em conteúdo profissional que cresce seu perfil, conquista clientes e te destaca na multidão digital.</p>
+    <div class="hero-cta">
+      <a href="https://wa.me/5598970186983?text=Ol%C3%A1%2C+vim+pelo+site+e+quero+saber+mais+sobre+edi%C3%A7%C3%A3o+de+v%C3%ADdeo!" class="btn-whatsapp" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+          <path d="M12.004 2C6.477 2 2 6.477 2 12.004c0 1.773.466 3.484 1.35 4.993L2 22l5.125-1.342A9.975 9.975 0 0012.004 22C17.53 22 22 17.523 22 12.004S17.53 2 12.004 2zm0 18.172a8.162 8.162 0 01-4.145-1.134l-.297-.176-3.044.797.815-2.98-.194-.307A8.172 8.172 0 1112.004 20.172z"/>
+        </svg>
+        Falar no WhatsApp Agora
+      </a>
+      <p class="urgency">⏳ Vagas limitadas para junho/2026 — garante a sua!</p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ BENEFITS ═══════════════════ -->
+  <section>
+    <div class="container">
+      <p class="section-label reveal">O que você ganha</p>
+      <h2 class="section-title reveal">Por que escolher a <span>LEAOCREATION?</span></h2>
+      <div class="glow-line reveal"></div>
+      <div class="benefits-grid">
+        <div class="benefit-card reveal">
+          <span class="benefit-icon">🎬</span>
+          <p class="benefit-title">Edição que Converte</p>
+          <p class="benefit-desc">Cada corte, transição e efeito é pensado para prender a atenção e transformar visualizações em seguidores e clientes reais.</p>
+        </div>
+        <div class="benefit-card reveal">
+          <span class="benefit-icon">⚡</span>
+          <p class="benefit-title">Entrega Rápida</p>
+          <p class="benefit-desc">Sem enrolação. Seu vídeo editado dentro do prazo combinado, pronto para postar e bombar nas redes sociais.</p>
+        </div>
+        <div class="benefit-card reveal">
+          <span class="benefit-icon">🎨</span>
+          <p class="benefit-title">Identidade Visual Única</p>
+          <p class="benefit-desc">Criamos uma identidade coerente para seus vídeos — cor, fonte, trilha — para que seu público te reconheça em qualquer plataforma.</p>
+        </div>
+        <div class="benefit-card reveal">
+          <span class="benefit-icon">🤝</span>
+          <p class="benefit-title">Atendimento Personalizado</p>
+          <p class="benefit-desc">Você fala diretamente comigo. Revisões incluídas, comunicação direta e resultado alinhado com sua visão sem burocracia.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ PRICING ═══════════════════ -->
+  <section class="pricing-section">
+    <div class="container">
+      <p class="section-label reveal">Planos e Preços</p>
+      <h2 class="section-title reveal">Escolha seu <span>Nível de Edição</span></h2>
+      <div class="glow-line reveal"></div>
+      <div class="pricing-grid">
+
+        <!-- BÁSICO -->
+        <div class="plan-card reveal">
+          <p class="plan-name">Básico</p>
+          <p class="plan-price"><sup>R$</sup>20</p>
+          <p class="plan-desc">Ideal para quem está começando e precisa de um conteúdo limpo e direto ao ponto.</p>
+          <div class="plan-divider"></div>
+          <ul class="plan-features">
+            <li>Corte e montagem do vídeo</li>
+            <li>Legendas simples</li>
+            <li>Trilha sonora inclusa</li>
+            <li>1 revisão gratuita</li>
+            <li>Entrega em até 48h</li>
+          </ul>
+          <a href="https://wa.me/5598970186983?text=Quero+contratar+o+Plano+B%C3%A1sico+de+R%2420!" class="btn-plan btn-plan-outline" target="_blank" rel="noopener">
+            Quero o Básico
+          </a>
+        </div>
+
+        <!-- AVANÇADO -->
+        <div class="plan-card featured reveal">
+          <span class="plan-badge">⭐ Mais Popular</span>
+          <p class="plan-name">Avançado</p>
+          <p class="plan-price"><sup>R$</sup>250</p>
+          <p class="plan-desc">Para criadores e marcas que querem um vídeo de alto impacto, profissional e diferenciado.</p>
+          <div class="plan-divider"></div>
+          <ul class="plan-features">
+            <li>Tudo do plano Básico</li>
+            <li>Motion graphics e animações</li>
+            <li>Correção de cor cinematográfica</li>
+            <li>Legendas animadas estilizadas</li>
+            <li>Efeitos visuais e transições premium</li>
+            <li>Thumbnail profissional inclusa</li>
+            <li>3 revisões gratuitas</li>
+            <li>Entrega prioritária em até 72h</li>
+          </ul>
+          <a href="https://wa.me/5598970186983?text=Quero+contratar+o+Plano+Avan%C3%A7ado+de+R%24250!" class="btn-plan" target="_blank" rel="noopener">
+            Quero o Avançado
+          </a>
+        </div>
+
+      </div>
+      <p style="text-align:center;color:var(--muted);font-size:0.85rem;margin-top:1.5rem;">Não sabe qual escolher? Me chama no WhatsApp e te ajudo a decidir!</p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ REVIEWS ═══════════════════ -->
+  <section>
+    <div class="container">
+      <p class="section-label reveal">Depoimentos</p>
+      <h2 class="section-title reveal">O que dizem os <span>clientes</span></h2>
+      <div class="glow-line reveal"></div>
+      <div class="reviews-grid">
+
+        <div class="review-card reveal">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Meu canal cresceu absurdamente depois que comecei a usar a edição do LEAOCREATION. Os vídeos ficaram profissionais de verdade. Recomendo muito!"</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">KS</div>
+            <div>
+              <p class="reviewer-name">Kaique Santos</p>
+              <p class="reviewer-role">Criador de Conteúdo</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card reveal">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Contratei o plano avançado e fiquei impressionada com o resultado. O vídeo ficou melhor do que eu imaginava. Atendimento rápido e eficiente!"</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">BF</div>
+            <div>
+              <p class="reviewer-name">Beatriz Fontes</p>
+              <p class="reviewer-role">Influenciadora Digital</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card reveal">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Precisava de um vídeo de divulgação para minha loja e o resultado superou todas as expectativas. Vale cada centavo! Já fiz mais 3 pedidos."</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">RM</div>
+            <div>
+              <p class="reviewer-name">Rafael Mendes</p>
+              <p class="reviewer-role">Empresário</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card reveal">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Entrega dentro do prazo, comunicação ótima e qualidade impecável. O vídeo que ele editou pra mim teve mais de 50k visualizações no Reels!"</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">JL</div>
+            <div>
+              <p class="reviewer-name">Júlia Lima</p>
+              <p class="reviewer-role">Fitness Coach</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card reveal">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Melhor investimento que fiz pro meu canal. Os motion graphics ficaram incríveis e os efeitos deixaram o conteúdo muito mais dinâmico. Top demais!"</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">WC</div>
+            <div>
+              <p class="reviewer-name">Wesley Carvalho</p>
+              <p class="reviewer-role">Youtuber</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ CTA FINAL ═══════════════════ -->
+  <section class="cta-section">
+    <div class="container">
+      <h2 class="cta-title reveal">Pronto pra dar o<br><span>próximo nível?</span></h2>
+      <p class="cta-desc reveal">Não perca mais tempo com vídeos medianos. Entre em contato agora e transforme seu conteúdo hoje mesmo.</p>
+      <div class="cta-btn-wrap reveal">
+        <a href="https://wa.me/5598970186983?text=Ol%C3%A1%2C+quero+contratar+a+edi%C3%A7%C3%A3o+de+v%C3%ADdeo+da+LEAOCREATION!" class="btn-whatsapp" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+            <path d="M12.004 2C6.477 2 2 6.477 2 12.004c0 1.773.466 3.484 1.35 4.993L2 22l5.125-1.342A9.975 9.975 0 0012.004 22C17.53 22 22 17.523 22 12.004S17.53 2 12.004 2zm0 18.172a8.162 8.162 0 01-4.145-1.134l-.297-.176-3.044.797.815-2.98-.194-.307A8.172 8.172 0 1112.004 20.172z"/>
+          </svg>
+          Chamar no WhatsApp — (98) 97018-6983
+        </a>
+        <p class="urgency">🔥 Vagas encerrando — não fique de fora!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ FOOTER ═══════════════════ -->
+  <footer>
+    <p class="footer-logo">LEAOCREATION</p>
+    <a href="https://instagram.com/leaocreation" class="footer-insta" target="_blank" rel="noopener">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+        <circle cx="12" cy="12" r="4"/>
+        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+      </svg>
+      @leaocreation
+    </a>
+    <p class="footer-copy">© 2026 LEAOCREATION — Todos os direitos reservados.</p>
+  </footer>
+
+  <script>
+    // ── Scroll Reveal ──
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
